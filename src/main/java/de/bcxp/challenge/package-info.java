@@ -1,6 +1,5 @@
 /**
- * The root package for the data challenge containing the entry point
- * {@link de.bcxp.challenge.App} and containing the resource files.
- * Please create and document your own package structure appropriate to your design.
+ * Entry point of the data challenges. {@link de.bcxp.challenge.App} wires readers to the
+ * challenges, prints the results and reports errors. Also holds the CSV resource files.
  */
 package de.bcxp.challenge;

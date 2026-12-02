@@ -24,4 +24,18 @@ class CsvReaderTest {
     void missingResourceThrows() {
         assertThrows(IOException.class, () -> new CsvReader("/does-not-exist.csv", ',').readRows());
     }
+
+    @Test
+    void readsCommaDelimitedFile() throws IOException {
+        assertEquals(expectedRows(), new CsvReader("/de/bcxp/challenge/reader/comma.csv", ',').readRows());
+    }
+
+    @Test
+    void readsSemicolonDelimitedFile() throws IOException {
+        assertEquals(expectedRows(), new CsvReader("/de/bcxp/challenge/reader/semicolon.csv", ';').readRows());
+    }
+
+    private static List<Map<String, String>> expectedRows() {
+        return List.of(Map.of("Name", "alpha", "Value", "1"), Map.of("Name", "beta", "Value", "2"));
+    }
 }
