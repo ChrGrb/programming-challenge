@@ -1,5 +1,7 @@
 package de.bcxp.challenge.weather;
 
+import static de.bcxp.challenge.reader.RowParser.getInt;
+
 import java.util.Map;
 
 /**
@@ -29,21 +31,9 @@ public final class WeatherDay {
      */
     public static WeatherDay fromRow(Map<String, String> row) {
         return new WeatherDay(
-                parseInt(row, DAY_COLUMN),
-                parseInt(row, MAX_TEMP_COLUMN),
-                parseInt(row, MIN_TEMP_COLUMN));
-    }
-
-    private static int parseInt(Map<String, String> row, String column) {
-        String value = row.get(column);
-        if (value == null) {
-            throw new IllegalArgumentException("Missing column " + column + " in weather row " + row);
-        }
-        try {
-            return Integer.parseInt(value.trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Invalid " + column + " value '" + value + "' in weather row " + row, e);
-        }
+                getInt(row, DAY_COLUMN),
+                getInt(row, MAX_TEMP_COLUMN),
+                getInt(row, MIN_TEMP_COLUMN));
     }
 
     public int getDay() {
